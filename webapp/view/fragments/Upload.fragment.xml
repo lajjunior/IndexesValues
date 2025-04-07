@@ -1,0 +1,67 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:l="sap.ui.layout" 
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog    
+        id="idUploadDialog"
+        class="sapUiResponsivePadding--content"
+        busy="{upload>/busy}"
+        busyIndicatorDelay="{upload>/busyDelay}"
+        afterOpen="onDialogUploadAfterOpen"
+        afterClose="onDialogUploadAfterClose"
+        title="{i18n>dialog.upload.title}"
+    >
+        <buttons>
+            <Button id="idUploadButton" text="{i18n>dialog.upload.buttons.Upload}" press="onButtonUploadPress" />
+            <Button id="idCancelButton" text="{i18n>dialog.upload.buttons.Cancel}" press="onButtonUploadDialClosePress" />
+        </buttons>
+        <content>
+            <form:SimpleForm
+                id="idUploadSimpleForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                width="60rem"
+                columnsL="10"
+                columnsM="10"
+                columnsXL="10"
+                emptySpanL="2"
+                emptySpanM="2"
+                emptySpanXL="2"
+                labelSpanL="5"
+                labelSpanM="5"
+                labelSpanS="6"
+                labelSpanXL="5" >
+                <form:content>
+                    <Label id="idUploaderLabel" text="{i18n>dialog.label.LabelFile}" />                    
+                    <unified:FileUploader
+                        id="idLabelFilenameFileUploader"
+                        width="100%"
+                        fileType="xlsx"
+                        icon="sap-icon://upload"        
+                        iconOnly="true"
+                        mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                        placeholder="{i18n>dialog.fileUploader.tooltip.UploadFile}"
+                        uploadUrl="/MassUpload"
+                        useMultipart="false"
+                        style="Emphasized"
+                        httpRequestMethod="Post"
+                        sendXHR="true"
+                        value="{upload>/excelFilename}"
+                        change="onChange"
+                        validationError="onValidationError"
+                        validationSuccess="onValidationSuccess"
+                        uploadComplete="onUploadComplete">
+                        <unified:headerParameters>
+                        </unified:headerParameters>
+                        <unified:parameters>
+                        </unified:parameters>
+                        <unified:xhrSettings>
+                        </unified:xhrSettings>
+                    </unified:FileUploader>
+                </form:content>
+            </form:SimpleForm>
+        </content>
+    </Dialog>   
+</core:FragmentDefinition>
