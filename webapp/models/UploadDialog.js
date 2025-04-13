@@ -187,17 +187,15 @@ sap.ui.define([
                                         "EffectiveDate" : oItem[1].toString(),
                                         "IndexValue"    : oItem[2].toString(),
                                         "IsActiveEntity": true
-                                    })
+                                    });
+                                    iCount = iCount + 1;
                                 }
-                                iCount = iCount + 1;
-
                             });
 
                             let total = jsonData.length - 1;
                             
                             oModel.submitBatch("$auto");
-                            MessageToast.show("Upload concluído. Foram inseridos " + total + " registros");
-
+                            MessageToast.show("Foram enviados " + total + " registro(s) para criação.");
 
                         }.bind(this);
 
